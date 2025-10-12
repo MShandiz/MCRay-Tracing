@@ -136,7 +136,7 @@ public:
 */
         // apply scan conversion using preprocessed mapping
         constexpr float invalid_color = 0.0f;
-        cv::remap(intensities, scan_converted, map_y, map_x, CV_INTER_LINEAR, cv::BORDER_CONSTANT, cv::Scalar(invalid_color));
+        cv::remap(intensities, scan_converted, map_y, map_x, cv::INTER_LINEAR, cv::BORDER_CONSTANT, cv::Scalar(invalid_color));
     }
 
     void save(const std::string & filename) const
@@ -147,14 +147,19 @@ public:
         cv::imwrite(filename, out);
     }
 
-    void show() const
+    void show(int counter, std::string save_path) const
     {
+        // Create directory if it doesn't exist
+        if (!std::filesystem::exists(save_path)) {
+            std::filesystem::create_directories(save_path);
+        }
+
         cv::namedWindow("Scan Converted", cv::WINDOW_AUTOSIZE );
         cv::imshow("Scan Converted", scan_converted );
-        save("/home/santiago/Proyectos/burger/burgercpp/images/mattausch.jpg");
+        save(save_path + "mattausch_" + std::to_string(counter) + ".png");
        // cv::imshow("Scan Converted", intensities );
 
-        cv::waitKey(0);
+        cv::waitKey(1);
 
     }
 
@@ -171,6 +176,12 @@ public:
         }
         std::cout << std::endl;
     }
+
+
+    const cv::Mat& get_map_x() const { return map_x; } //######################################
+    const cv::Mat& get_map_y() const { return map_y; } //######################################
+
+    static constexpr unsigned int get_max_rows() { return max_rows; } //################################################
 
 private:
     // Create constexpr variables to use type operations later

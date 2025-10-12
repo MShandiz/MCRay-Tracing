@@ -16,6 +16,19 @@
 #include <nlohmann/json.hpp>
 #include <units/units.h>
 
+#include <opencv2/opencv.hpp>
+#include <opencv2/highgui/highgui.hpp>
+
+
+template <typename T>
+T clamp(const T& value, const T& low, const T& high) {
+    return std::min(std::max(value, low), high);
+}
+
+
+//for (const auto& [obj, hits] : hit_map)
+
+
 class scene
 {
     using transducer_ = transducer<512>;
@@ -34,6 +47,29 @@ public:
     units::length::millimeter_t distance(const btVector3 & from, const btVector3 & to) const;
 
     //void setTransducer (transducer_  transducer);
+
+
+    cv::Mat generate_label_image(
+        const transducer_& transducer,
+        unsigned int max_rows,
+        float axial_step_microns,
+        float depth_mm  // <-- New parameter
+    ) const;
+
+    cv::Mat generate_bone_label_image(
+        const transducer_& transducer,
+        unsigned int max_rows,
+        float axial_step_microns,
+        float depth_mm  // <-- New parameter
+    ) const;
+
+    cv::Mat scene::convert_label_to_fan_image(
+        const cv::Mat& label_image,
+        const transducer_& transducer,
+        float axial_step_microns,
+        float scaling
+    ) const;
+
 
 protected:
     std::string working_dir;

@@ -1,0 +1,454 @@
+{
+  "workingDirectory": "../examples/verse2020/labels/MESHES_OBJ/SSM_Vertebraes_0000/",
+  "transducerPosition": [ 2.0, 19.0, 18.0 ],
+  "transducerAngles": [ 0, 0, -180 ],
+
+  "probePath": [
+    [ -5.36102673e-02, 4.69525149e+00, 3.40243283e+01 ],
+    [ -5.36102673e-02, 4.69525149e+00, 3.27243283e+01 ],
+    [ -5.20111890e-02, 5.00104351e+00, 3.23961146e+01 ],
+    [ -5.04331110e-02, 5.30029631e+00, 3.20656718e+01 ],
+    [ -4.88761089e-02, 5.59305099e+00, 3.17330273e+01 ],
+    [ -4.73402580e-02, 5.87934868e+00, 3.13982088e+01 ],
+    [ -4.58256337e-02, 6.15923051e+00, 3.10612439e+01 ],
+    [ -4.43323117e-02, 6.43273758e+00, 3.07221600e+01 ],
+    [ -4.28603671e-02, 6.69991102e+00, 3.03809847e+01 ],
+    [ -4.14098756e-02, 6.96079195e+00, 3.00377456e+01 ],
+    [ -3.99809125e-02, 7.21542148e+00, 2.96924703e+01 ],
+    [ -3.85735533e-02, 7.46384075e+00, 2.93451862e+01 ],
+    [ -3.71878733e-02, 7.70609086e+00, 2.89959211e+01 ],
+    [ -3.58239482e-02, 7.94221293e+00, 2.86447023e+01 ],
+    [ -3.44818531e-02, 8.17224809e+00, 2.82915575e+01 ],
+    [ -3.31616637e-02, 8.39623746e+00, 2.79365143e+01 ],
+    [ -3.18634554e-02, 8.61422215e+00, 2.75796001e+01 ],
+    [ -2.81089140e-02, 9.23135633e+00, 2.65001225e+01 ],
+    [ -2.45540993e-02, 9.79613991e+00, 2.54048617e+01 ],
+    [ -2.12010356e-02, 1.03096764e+01, 2.42945571e+01 ],
+    [ -1.80517472e-02, 1.07730692e+01, 2.31699484e+01 ],
+    [ -1.51082585e-02, 1.11874218e+01, 2.20317750e+01 ],
+    [ -1.23725938e-02, 1.15538377e+01, 2.08807764e+01 ],
+    [ -9.84677760e-03, 1.18734203e+01, 1.97176922e+01 ],
+    [ -7.53283417e-03, 1.21472732e+01, 1.85432620e+01 ],
+    [ -5.43278789e-03, 1.23764998e+01, 1.73582252e+01 ],
+    [ -3.54866313e-03, 1.25622035e+01, 1.61633214e+01 ],
+    [ -1.88248425e-03, 1.27054879e+01, 1.49592901e+01 ],
+    [ -4.36275619e-04, 1.28074563e+01, 1.37468709e+01 ],
+    [ 7.87938399e-04, 1.28692123e+01, 1.25268032e+01 ],
+    [ 1.78813344e-03, 1.28918594e+01, 1.12998267e+01 ],
+    [ 2.56234437e-03, 1.28765086e+01, 1.00666807e+01 ],
+    [ 3.11567746e-03, 1.28251843e+01, 8.82809350e+00 ],
+    [ 3.46692164e-03, 1.27416779e+01, 7.58477174e+00 ],
+    [ 3.63643079e-03, 1.26299827e+01, 6.33741959e+00 ],
+    [ 3.64455880e-03, 1.24940923e+01, 5.08674119e+00 ],
+    [ 3.51165955e-03, 1.23380001e+01, 3.83344070e+00 ],
+    [ 3.25808692e-03, 1.21656995e+01, 2.57822230e+00 ],
+    [ 2.90419479e-03, 1.19811840e+01, 1.32179012e+00 ],
+    [ 2.47033705e-03, 1.17884471e+01, 6.48483408e-02 ],
+    [ 1.97686758e-03, 1.15914822e+01, -1.19189889e+00 ],
+    [ 1.44414025e-03, 1.13942827e+01, -2.44774740e+00 ],
+    [ 8.92508957e-04, 1.12008421e+01, -3.70199305e+00 ],
+    [ 3.42327578e-04, 1.10151538e+01, -4.95393167e+00 ],
+    [ -1.86050005e-04, 1.08412113e+01, -6.20285909e+00 ],
+    [ -6.72269910e-04, 1.06830081e+01, -7.44807117e+00 ],
+    [ -1.09597825e-03, 1.05445376e+01, -8.68886374e+00 ],
+    [ -1.43682115e-03, 1.04297932e+01, -9.92453265e+00 ],
+    [ -1.67444473e-03, 1.03427685e+01, -1.11543737e+01 ],
+    [ -1.78849510e-03, 1.02874567e+01, -1.23776828e+01 ],
+    [ -1.75861838e-03, 1.02678515e+01, -1.35937558e+01 ],
+    [ -1.75861838e-03, 1.02678515e+01, -1.57937558e+01 ]
+  ],
+
+
+  "materials": [
+    {
+      "name": "GEL",
+      "impedance": 1.38,
+      "attenuation": 1e-8,
+      "mu0": 0.0,
+      "mu1": 0.0,
+      "sigma": 0.0,
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+    {
+      "name": "AIR",
+      "impedance": 0.0004,
+      "attenuation": 1.64,
+      "mu0": 0.78,
+      "mu1": 0.56,
+      "sigma": 0.1,
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+    {
+      "name": "FAT",
+      "impedance": 1.38,
+      "attenuation": 0.63,
+      "mu0": 0.5,
+      "mu1": 0.5,
+      "sigma": 0.0,
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+    {
+      "name": "LIVER",
+      "impedance": 1.65,
+      "attenuation": 0.7,
+      "mu0": 0.19,
+      "mu1": 1.0,
+      "sigma": 0.24,
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+
+    {
+      "name": "BONE",
+      "impedance": 7.8,
+      "attenuation": 5.0,
+      "mu0": 0.78,
+      "mu1": 0.56,
+      "sigma": 0.1,
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+    {
+      "name": "BLOOD",
+      "impedance": 1.61,
+      "attenuation": 0.18,
+      "mu0": 0.001,
+      "mu1": 0.0,
+      "sigma": 0.01,
+      "specularity": 0.001,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+    {
+      "name": "VESSEL",
+      "impedance": 1.99,
+      "attenuation": 1.09,
+      "mu0": 0.2,
+      "mu1": 0.1,
+      "sigma": 0.2,
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+    {
+      "name": "KIDNEY",
+      "impedance": 1.62,
+      "attenuation": 1.0,
+      "mu0": 0.4,
+      "mu1": 0.6,
+      "sigma": 0.3,
+      "specularity": 0.2,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+    {
+      "name": "SUPRARRENAL",
+      "impedance": 1.62,
+      "attenuation": 1.0,
+      "mu0": 0.4,
+      "mu1": 0.6,
+      "sigma": 0.3,
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+    {
+      "name": "GALLBLADDER",
+      "impedance": 1.62,
+      "attenuation": 1.0,
+      "mu0": 0.4,
+      "mu1": 0.6,
+      "sigma": 0.3,
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
+    },
+    {
+      "name": "SKIN",
+      "impedance": 1.99,
+      "attenuation": 1.0,
+      "mu0": 0.4,
+      "mu1": 0.6,
+      "sigma": 0.3,
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
+    }
+  ],
+  "meshes": [
+
+    {
+      "file": "skin.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "FAT",
+      "outsideMaterial": "GEL",
+      "outsideNormals": true,
+      "label_id": 0
+    },
+    {
+      "file": "Verteb_1.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 1
+    },
+    {
+      "file": "Verteb_2.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 2
+    },
+    {
+      "file": "Verteb_3.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 3
+    },
+    {
+      "file": "Verteb_4.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 4
+    },
+    {
+      "file": "Verteb_5.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 5
+    },
+    {
+      "file": "Verteb_6.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 6
+    },
+    {
+      "file": "Verteb_7.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 7
+    },
+    {
+      "file": "Verteb_8.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 8
+    },
+    {
+      "file": "Verteb_9.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 9
+    },
+    {
+      "file": "Verteb_10.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 10
+    },
+    {
+      "file": "Verteb_11.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 11
+    },
+
+    {
+      "file": "Verteb_12.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 12
+    },
+
+    {
+      "file": "Verteb_13.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 13
+    },
+
+    {
+      "file": "Verteb_14.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 14
+    },
+
+    {
+      "file": "Verteb_15.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 15
+    },
+
+    {
+      "file": "Verteb_16.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 16
+    },
+    {
+      "file": "Verteb_17.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 17
+    },
+    {
+      "file": "Verteb_18.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 18
+    },
+
+    {
+      "file": "Verteb_19.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 19
+    },
+
+    {
+      "file": "Verteb_20.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 20
+    },
+
+    {
+      "file": "Verteb_21.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 21
+    },
+
+    {
+      "file": "Verteb_22.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 22
+    },
+
+    {
+      "file": "Verteb_23.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 23
+    },
+
+    {
+      "file": "Verteb_24.obj",
+      "rigid": true,
+      "vascular": false,
+      "deltas": [ 0, 0, 0 ],
+      "material": "BONE",
+      "outsideMaterial": "FAT",
+      "outsideNormals": true,
+      "label_id": 24
+    }
+  ],
+  "origin": [ 0.0, 0.0, 0.0 ],
+  "spacing": [ 1.0, 1.0, 1.0 ],
+  "scaling": 0.1,
+  "startingMaterial": "GEL"
+}

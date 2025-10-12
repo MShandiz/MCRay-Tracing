@@ -1,8 +1,7 @@
-
 {
-  "workingDirectory": "/home/santiago/Proyectos/MCRay-Tracing/examples/ircad11/",
-  "transducerPosition": [-16,3,2],
-  "transducerAngles": [90, 0, -90],
+  "workingDirectory": "../examples/ircad11/3Dircadb1.11/MESHES_OBJ/",
+  "transducerPosition": [ 2.0, 15.5, 15 ],
+  "transducerAngles": [ 0, 0, -180 ],
   "materials": [
     {
       "name": "GEL",
@@ -11,7 +10,9 @@
       "mu0": 0.0,
       "mu1": 0.0,
       "sigma": 0.0,
-      "specularity": 1.0
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "AIR",
@@ -20,7 +21,9 @@
       "mu0": 0.78,
       "mu1": 0.56,
       "sigma": 0.1,
-      "specularity": 1.0
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "FAT",
@@ -29,7 +32,9 @@
       "mu0": 0.5,
       "mu1": 0.5,
       "sigma": 0.0,
-      "specularity": 1.0
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "LIVER",
@@ -38,7 +43,9 @@
       "mu0": 0.19,
       "mu1": 1.0,
       "sigma": 0.24,
-      "specularity": 1.0
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "BONE",
@@ -47,7 +54,9 @@
       "mu0": 0.78,
       "mu1": 0.56,
       "sigma": 0.1,
-      "specularity": 1.0
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.1
     },
     {
       "name": "BLOOD",
@@ -56,7 +65,9 @@
       "mu0": 0.001,
       "mu1": 0.0,
       "sigma": 0.01,
-      "specularity": 0.001
+      "specularity": 0.001,
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "VESSEL",
@@ -65,7 +76,9 @@
       "mu0": 0.2,
       "mu1": 0.1,
       "sigma": 0.2,
-      "specularity": 1.0
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "KIDNEY",
@@ -74,7 +87,9 @@
       "mu0": 0.4,
       "mu1": 0.6,
       "sigma": 0.3,
-      "specularity": 0.2
+      "specularity": 0.2,
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "SUPRARRENAL",
@@ -83,7 +98,9 @@
       "mu0": 0.4,
       "mu1": 0.6,
       "sigma": 0.3,
-      "specularity": 1.0
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "GALLBLADDER",
@@ -92,7 +109,9 @@
       "mu0": 0.4,
       "mu1": 0.6,
       "sigma": 0.3,
-      "specularity": 1.0
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "SKIN",
@@ -101,112 +120,125 @@
       "mu0": 0.4,
       "mu1": 0.6,
       "sigma": 0.3,
-      "specularity": 1.0
+      "specularity": 1.0,
+      "shininess": 1000000,
+      "thickness": 0.0
     }
   ],
   "meshes": [
     {
-      "file": "aorta.obj",
+      "file": "artery.obj",
       "rigid": true,
       "vascular": true,
-      "deltas": [152.533512115, 174.472991943, 105.106495678],
+      "deltas": [ 152.533512115, 174.472991943, 105.106495678 ],
       "material": "BLOOD",
       "outsideMaterial": "FAT",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id" : 1
     },
     {
-      "file": "bones.obj",
+      "file": "bone.obj",
       "rigid": true,
       "vascular": false,
-      "deltas": [188.265544891, 202.440551758, 105.599998474],
+      "deltas": [ 188.265544891, 202.440551758, 105.599998474 ],
       "material": "BONE",
       "outsideMaterial": "FAT",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 2
     },
     {
       "file": "liver.obj",
       "rigid": true,
       "vascular": false,
-      "deltas": [141.238292694, 176.429901123, 130.10585022],
+      "deltas": [ 141.238292694, 176.429901123, 130.10585022 ],
       "material": "LIVER",
       "outsideMaterial": "FAT",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 3
     },
     {
-      "file": "cava.obj",
+      "file": "venacava.obj",
       "rigid": true,
       "vascular": true,
-      "deltas": [206.332504272, 192.29649353, 104.897496045],
+      "deltas": [ 206.332504272, 192.29649353, 104.897496045 ],
       "material": "BLOOD",
       "outsideMaterial": "FAT",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 4
     },
     {
-      "file": "right_kidney.obj",
+      "file": "rightkidney.obj",
       "rigid": true,
       "vascular": false,
-      "deltas": [118.23374939, 218.907501221, 53.6022927761],
+      "deltas": [ 118.23374939, 218.907501221, 53.6022927761 ],
       "material": "KIDNEY",
       "outsideMaterial": "SKIN",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 5
     },
     {
-      "file": "left_kidney.obj",
+      "file": "leftkidney.obj",
       "rigid": true,
       "vascular": false,
-      "deltas": [251.052993774, 227.63949585, 64.8468027115],
+      "deltas": [ 251.052993774, 227.63949585, 64.8468027115 ],
       "material": "KIDNEY",
       "outsideMaterial": "SKIN",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 6
     },
     {
-      "file": "right_suprarrenal.obj",
+      "file": "rightsurrenalgland.obj",
       "rigid": true,
       "vascular": false,
-      "deltas": [152.25050354, 213.971496582, 115.338005066],
+      "deltas": [ 152.25050354, 213.971496582, 115.338005066 ],
       "material": "SUPRARRENAL",
       "outsideMaterial": "FAT",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 7
     },
     {
-      "file": "left_suprarrenal.obj",
+      "file": "leftsurrenalgland.obj",
       "rigid": true,
       "vascular": false,
-      "deltas": [217.128997803, 209.525497437, 102.477149963],
+      "deltas": [ 217.128997803, 209.525497437, 102.477149963 ],
       "material": "SUPRARRENAL",
       "outsideMaterial": "FAT",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 8
     },
     {
       "file": "gallbladder.obj",
       "rigid": true,
       "vascular": false,
-      "deltas": [128.70715332, 146.592498779, 112.361503601],
+      "deltas": [ 128.70715332, 146.592498779, 112.361503601 ],
       "material": "GALLBLADDER",
       "outsideMaterial": "FAT",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 9
     },
     {
       "file": "skin.obj",
       "rigid": true,
       "vascular": false,
-      "deltas": [188.597551346, 199.367202759, 105.622316509],
+      "deltas": [ 188.597551346, 199.367202759, 105.622316509 ],
       "material": "FAT",
       "outsideMaterial": "GEL",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 10
     },
     {
-      "file": "porta.obj",
+      "file": "portalvein.obj",
       "rigid": true,
       "vascular": true,
-      "deltas": [182.364089966, 177.214996338, 93.0034988523],
+      "deltas": [ 182.364089966, 177.214996338, 93.0034988523 ],
       "material": "BLOOD",
       "outsideMaterial": "FAT",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 11
     }
   ],
-  "origin": [-18.0, -22.0, -5.0],
-  "spacing": [1.0,1.0,1.0],
+  "origin": [ -18.0, -22.0, -5.0 ],
+  "spacing": [ 1.0, 1.0, 1.0 ],
   "scaling": 0.1,
   "startingMaterial": "GEL"
 }

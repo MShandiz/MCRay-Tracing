@@ -33,6 +33,9 @@ struct segment
 
     units::length::millimeter_t distance_traveled; // traveled from the transducer to the beginning of the segment
     const material & media;
+
+    // Add this line by mohden
+    const mesh* hit_object = nullptr; // default to nullptr  //################################################
 };
 
 struct collision

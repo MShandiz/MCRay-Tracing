@@ -21,22 +21,36 @@ set (mattausch_SRC
 add_executable(mattausch ${mattausch_SRC})
 
 # Bullet includes
-set(BULLET_SRC_DIR "" CACHE PATH "")
-set(BULLET_LIB_DIR "" CACHE PATH "")
-message("Bullet source directory: ${BULLET_SRC_DIR}")
-message("Bullet lib directory: ${BULLET_LIB_DIR}")
-include_directories(${BULLET_SRC_DIR})
+#set(BULLET_SRC_DIR "" CACHE PATH "")
+#set(BULLET_LIB_DIR "" CACHE PATH "")
+#message("Bullet source directory: ${BULLET_SRC_DIR}")
+#message("Bullet lib directory: ${BULLET_LIB_DIR}")
+#include_directories(${BULLET_SRC_DIR})
+
+#target_link_libraries(mattausch
+#    ${BULLET_LIB_DIR}/libBullet3Common.a
+#    ${BULLET_LIB_DIR}/libBulletDynamics.a
+#    ${BULLET_LIB_DIR}/libBulletCollision.a
+#    ${BULLET_LIB_DIR}/libLinearMath.a
+#    )
+# === Bullet Physics ===
+find_package(Bullet CONFIG REQUIRED)
 
 target_link_libraries(mattausch
-    ${BULLET_LIB_DIR}/libBullet3Common.a
-    ${BULLET_LIB_DIR}/libBulletDynamics.a
-    ${BULLET_LIB_DIR}/libBulletCollision.a
-    ${BULLET_LIB_DIR}/libLinearMath.a
-    )
+    BulletDynamics
+    BulletCollision
+    LinearMath
+    Bullet3Common
+)
+
+
+
 
 # OpenCV
+set(OpenCV_DIR "C:/opencv/build")
 find_package(OpenCV REQUIRED)
 if (OpenCV_FOUND)
+  include_directories(${OpenCV_INCLUDE_DIRS})
   target_link_libraries(mattausch ${OpenCV_LIBS})
 endif()
 

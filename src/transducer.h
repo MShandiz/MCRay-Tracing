@@ -21,6 +21,12 @@ public:
         btVector3 direction;
     };
 
+
+    size_t size() const
+    {
+        return transducer_elements;
+    }
+
     transducer(const float frequency, const units::length::centimeter_t radius, units::length::millimeter_t transducer_element_separation,
                const btVector3 & position, const std::array<units::angle::degree_t, 3> & angles) :
         frequency(frequency),

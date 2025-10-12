@@ -1,7 +1,22 @@
 {
-  "workingDirectory": "/home/santiago/Proyectos/MCRay-Tracing/examples/sphere/",
-  "transducerPosition": [-13.5, 0.0, 0.0],
-  "transducerAngles": [0.0, 0.0, -90.0],
+  "workingDirectory": "../examples/sphere/",
+  "transducerPosition": [ 0.0, 10.0, 0.0 ],
+  "transducerAngles": [ 0.0, 0.0, -0.0 ],
+
+
+  "probePath": [
+    [
+      0.0,
+      7,
+      3.0
+    ],
+    [
+      0.0,
+      7,
+      -4.0
+    ]
+  ],
+
   "materials": [
     {
       "name": "GEL",
@@ -11,8 +26,8 @@
       "mu1": 0.0,
       "sigma": 0.0,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "AIR",
@@ -22,8 +37,8 @@
       "mu1": 0.56,
       "sigma": 0.1,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "FAT",
@@ -33,8 +48,8 @@
       "mu1": 0.5,
       "sigma": 0.0,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "LIVER",
@@ -44,8 +59,8 @@
       "mu1": 1.0,
       "sigma": 0.24,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "BONE",
@@ -55,8 +70,8 @@
       "mu1": 0.56,
       "sigma": 0.1,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "BLOOD",
@@ -66,8 +81,8 @@
       "mu1": 0.0,
       "sigma": 0.01,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "VESSEL",
@@ -77,8 +92,8 @@
       "mu1": 0.1,
       "sigma": 0.2,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "KIDNEY",
@@ -88,8 +103,8 @@
       "mu1": 0.6,
       "sigma": 0.3,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "SUPRARRENAL",
@@ -99,8 +114,8 @@
       "mu1": 0.6,
       "sigma": 0.3,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "GALLBLADDER",
@@ -110,8 +125,8 @@
       "mu1": 0.6,
       "sigma": 0.3,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     },
     {
       "name": "SKIN",
@@ -121,32 +136,24 @@
       "mu1": 0.6,
       "sigma": 0.3,
       "specularity": 1.0,
-      "shininess":1000000,
-      "thickness":0.0
+      "shininess": 1000000,
+      "thickness": 0.0
     }
   ],
   "meshes": [
     {
-      "file": "BOX.obj",
-      "rigid": true,
-      "vascular": false,
-      "deltas": [0.0,0.0,0.0],
-      "material": "LIVER",
-      "outsideMaterial": "GEL",
-      "outsideNormals": true
-    },
-    {
       "file": "SPHERE.obj",
       "rigid": true,
       "vascular": false,
-      "deltas": [0.0,0.0,0.0],
+      "deltas": [ 0.0, 0.0, 0.0 ],
       "material": "BONE",
       "outsideMaterial": "LIVER",
-      "outsideNormals": true
+      "outsideNormals": true,
+      "label_id": 1
     }
   ],
-  "origin": [0.0, 0.0, 0.0],
-  "spacing": [1.0,1.0,1.0],
+  "origin": [ 0.0, 0.0, 0.0 ],
+  "spacing": [ 1.0, 1.0, 1.0 ],
   "scaling": 1.0,
   "startingMaterial": "GEL"
 }

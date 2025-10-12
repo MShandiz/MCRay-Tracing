@@ -17,6 +17,8 @@ struct mesh
     const bool outside_normals;
     const material & material_inside;
     const material & material_outside;
+
+    int label_id = 0; //#########################
 };
 
 #endif // MESH_H
