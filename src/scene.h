@@ -34,7 +34,7 @@ class scene
     using transducer_ = transducer<512>;
 
 public:
-    explicit scene(const nlohmann::json & config, transducer_ & transducer);
+    explicit scene(const nlohmann::json & config, transducer_ & transducer, std::string working_dir);
     ~scene();
 
     void init();
@@ -72,7 +72,7 @@ public:
 
 
 protected:
-    std::string working_dir;
+    std::string working_dir_;
 
     std::unordered_map<std::string, material> materials;
     std::string starting_material;
@@ -88,7 +88,7 @@ protected:
     std::array<float,3> origin;
     float scaling;
 
-    void parse_config(const nlohmann::json & config);
+    void parse_config(const nlohmann::json & config, std::string working_dir);
 
     void create_empty_world();
     void destroy_world();

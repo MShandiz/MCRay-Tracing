@@ -13,12 +13,15 @@
 //template std::array<std::vector<ray_physics::segment>, 256> scene::cast_rays<256>();
 template std::array<std::array<std::vector<ray_physics::segment>,5>, 512> scene::cast_rays<5,512>(transducer_ & transducer);
 
-scene::scene(const nlohmann::json & config, transducer_ & transducer) :
+scene::scene(const nlohmann::json & config, transducer_ & transducer, std::string working_dir) :
     transducer(transducer)
 {
+
+    working_dir_ = working_dir;
+
     try
     {
-        parse_config(config);
+        parse_config(config, working_dir_);
     }
     catch (const std::exception & ex)
     {
@@ -39,7 +42,7 @@ void scene::init()
 {
     for (auto & mesh : meshes)
     {
-        const auto full_path = working_dir + mesh.filename;
+        const auto full_path = working_dir_ + mesh.filename;
 
         auto object = add_rigidbody_from_obj(full_path, mesh.deltas, scaling);
 
@@ -211,7 +214,7 @@ std::array<std::array<std::vector<ray_physics::segment>,sample_count>, ray_count
     return segments;
 }
 
-void scene::parse_config(const nlohmann::json & config)
+void scene::parse_config(const nlohmann::json & config , std::string working_dir)
 {
     using namespace units::angle;
 

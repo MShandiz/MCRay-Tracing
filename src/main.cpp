@@ -16,6 +16,27 @@
 
 #include <filesystem>  // C++17
 
+
+
+
+#include <iostream>
+#include <memory>
+#include <array>
+#include <string>
+#include <sstream>
+#include <vector>
+#include <nlohmann/json.hpp>  // JSON library: https://github.com/nlohmann/json
+#include <cstdio>
+
+using json = nlohmann::json;
+
+
+#ifdef _WIN32
+#define popen _popen
+#define pclose _pclose
+#endif
+
+
 using namespace units::literals;
 using namespace units::velocity;
 using namespace units::length;
@@ -40,20 +61,75 @@ using rf_image_ = rf_image<transducer_elements, max_travel_time.to<unsigned int>
 using transducer_ = transducer<transducer_elements>;
 
 
+
+
+std::string run_python_script(const std::string& script_path, const std::vector<std::string>& args) {
+    std::array<char, 128> buffer;
+    std::string result;
+
+    std::string python_path = "C:\\Users\\moaks\\anaconda3\\envs\\spine39\\python.exe";
+
+    // Start building the command
+    std::string command = "cmd /C \"" + python_path + " \"" + script_path + "\"";
+
+    // Append arguments
+    for (const auto& arg : args) {
+        command += " \"" + arg + "\"";
+    }
+
+    command += "\""; // close the entire cmd string
+
+    // Optional: print for debugging
+    // std::cout << "COMMAND: " << command << std::endl;
+
+    std::unique_ptr<FILE, decltype(&pclose)> pipe(popen(command.c_str(), "r"), pclose);
+    if (!pipe) {
+        throw std::runtime_error("Failed to run python script");
+    }
+
+    while (fgets(buffer.data(), buffer.size(), pipe.get()) != nullptr) {
+        result += buffer.data();
+    }
+
+    return result;
+}
+
+
+
+
+
+
+
 struct ProbePose {
     btVector3 position;
     std::array<units::angle::degree_t, 3> angles; // pitch, yaw, roll
 };
 
-int real_main(int argc, char** argv)
+int simulate(std::string  scene_file, std::string  spine_path,  std::string workingDirectory, std::string output_path, std::string partial_spine_pcd_path)
 {
-   // std::unique_ptr<inputManager> inputManager1;
+   
+    std::string vertice_location_script_path = "../examples/vertices_number.py";
 
-    if (argc != 3)
-    {
-        std::cout << "Incorrect argument list." << std::endl;
-        return 0;
-    }
+
+    // Example: pass multiple file paths or parameters
+    std::vector<std::string> vertices_args = { spine_path};
+
+
+    std::string vertices_python_output = run_python_script(vertice_location_script_path, vertices_args);
+    std::cout << "Output from Python: " << vertices_python_output << std::endl;
+    
+    // 2. Parse the output string as JSON
+    json parsed = json::parse(vertices_python_output);
+    
+    
+    
+    // std::unique_ptr<inputManager> inputManager1;
+
+    //if (argc != 3)
+    //{
+    //    std::cout << "Incorrect argument list." << std::endl;
+    //    return 0;
+    //}
 
 
     static const volume_ texture_volume;
@@ -64,12 +140,15 @@ int real_main(int argc, char** argv)
 
     nlohmann::json json;
     {
-        std::ifstream infile { argv[1] };
-
-        json << infile;
+        std::ifstream infile{ scene_file };
+        if (!infile) {
+            std::cerr << "Failed to open file: " << scene_file << std::endl;
+            // handle error
+        }
+        infile >> json;  // Use extraction operator to parse JSON from file
     }
 
-    std::string output_path = argv[2];
+
     // Create directory if it doesn't exist
     if (!std::filesystem::exists(output_path)) {
         std::filesystem::create_directories(output_path);
@@ -87,14 +166,20 @@ int real_main(int argc, char** argv)
 
 
 
+    //std::vector<btVector3> path_points;
+    //const auto& json_path =  json.at("probePath");
+
+    //for (const auto& point : json_path) {
+    //    path_points.emplace_back(btVector3(point[0], point[1], point[2]));
+    //}
+
+    // 3. Populate path_points
     std::vector<btVector3> path_points;
-    const auto& json_path = json.at("probePath");
-
-    for (const auto& point : json_path) {
-        path_points.emplace_back(btVector3(point[0], point[1], point[2]));
+    for (const auto& point : parsed) {
+        if (point.size() == 3) {
+            path_points.emplace_back(btVector3(point[0], point[1], point[2]));
+        }
     }
-
-
 
 
 
@@ -118,6 +203,13 @@ int real_main(int argc, char** argv)
 
     std::cout << max_travel_time << std::endl;
 
+
+    // Write to CSV file
+    std::string transf_csv_path = output_path + "/probe_transforms.csv";
+
+    std::string label_folder_path = output_path + "/labels/";
+
+
     try
     {
         transducer_ initial_transducer(
@@ -128,7 +220,9 @@ int real_main(int argc, char** argv)
             probe_pose.angles
         );
 
-        scene scene { json,initial_transducer };
+        
+
+        scene scene { json,initial_transducer , workingDirectory };
         scene.step(1000.0f);
 
         // Create InputManager
@@ -152,7 +246,7 @@ int real_main(int argc, char** argv)
 
         size_t current_segment = 0;
         float t = 0.0f; // Interpolation factor between 0 and 1
-        float speed = 0.4f; // Adjust to control movement speed
+        float speed = 0.1f; // Adjust to control movement speed
 
 
 
@@ -195,7 +289,7 @@ int real_main(int argc, char** argv)
 
 
             // Add small random deviation to Y-up vector
-            float epsilon = 0.05f; // Small deviation factor
+            float epsilon = 0.1f; // Small deviation factor
 
             float dx = ((rand() / (float)RAND_MAX) * 2.0f - 1.0f) * epsilon; // Random in [-epsilon, epsilon]
             float dz = ((rand() / (float)RAND_MAX) * 2.0f - 1.0f) * epsilon;
@@ -276,8 +370,9 @@ int real_main(int argc, char** argv)
             }
 
 
-            // Write to CSV file
-            std::ofstream csv( output_path  + "/probe_transforms.csv", std::ios::app); // Append mode
+
+
+            std::ofstream csv(transf_csv_path, std::ios::app); // Append mode
 
             for (int i = 0; i < 16; ++i) {
                 csv << rowMatrix[i];
@@ -455,15 +550,15 @@ int real_main(int argc, char** argv)
            // Optional: Save or display
 
            
-           std::string label_path = output_path + "/labels/";
+           
            // Create directory if it doesn't exist
-           if (!std::filesystem::exists(label_path)) {
-               std::filesystem::create_directories(label_path);
+           if (!std::filesystem::exists(label_folder_path)) {
+               std::filesystem::create_directories(label_folder_path);
            }
 
 
 
-           cv::imwrite(label_path + "label_image_" + std::to_string(counter) + ".png", label_fan);
+           cv::imwrite(label_folder_path + "label_image_" + std::to_string(counter) + ".png", label_fan);
 
 
            cv::Mat label_fan_u8;
@@ -475,21 +570,6 @@ int real_main(int argc, char** argv)
            //// Optional: Show or save
            cv::imshow("Label Image", label_fan_color);
            cv::waitKey(1);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
            //cv::Mat converted_label;
@@ -516,6 +596,18 @@ int real_main(int argc, char** argv)
 
             counter++;
         }
+
+
+        std::string pcd_generation_script_path = "../examples/generate_labeled_pcd.py";
+
+        // Example: pass multiple file paths or parameters
+        std::vector<std::string> pcd_generation_args = { label_folder_path, transf_csv_path, partial_spine_pcd_path};
+
+
+        std::string pcd_output = run_python_script(pcd_generation_script_path, pcd_generation_args);
+        std::cout << "Output from pcd_generation_script Python: " << pcd_output << std::endl;
+
+
     }
     catch (const std::exception & ex)
     {
@@ -524,17 +616,51 @@ int real_main(int argc, char** argv)
                   << ex.what() << std::endl;
     }
 
+
+    return 0;
+
 }
 
 
 
 int main() {
-    const char* fake_argv[] = {
-        "program_name", // argv[0]
-        "../examples/verse2020/SSM_Vertebraes_0000.scene", // argv[1]
-         "../examples/verse2020/ultrasound/SSM_0000", // argv[2]
-    };
-    int fake_argc = 3;
 
-    return real_main(fake_argc, const_cast<char**>(fake_argv));
+    const std::string basePath = "C:\\Users\\moaks\\OneDrive\\Documents\\Bitbucket\\spine_model\\code\\output_meshes_test\\";
+    const int numFiles = 176;  // from 0000 to 0119
+
+    std::string scene_file = "..\\examples\\verse2020\\SSM_Vertebraes_0000.scene";  
+    std::string output_path = "../examples/verse2020/ultrasound/test/";
+
+
+
+
+
+
+
+
+    for (int i = 120; i < numFiles; ++i) {
+
+
+        // Format number with 4 digits, e.g., 0000, 0001, ..., 0119
+        std::ostringstream oss;
+        oss << std::setw(4) << std::setfill('0') << i;
+        std::string indexStr = oss.str();
+
+        // Construct file path and folder name
+        std::string spine_path = basePath + "frame_" + indexStr + ".obj";
+        std::string workingDirectory = basePath + "Vertebraes_" + indexStr + "\\";  // use \\ for Windows
+        std::string output_folder = output_path + "SSM_" + indexStr + "\\";  // use \\ for Windows
+
+
+        std::string partial_spine_pcd_path = output_path + "/partial_spine_pcd_test/pcd_image_" + indexStr + ".txt";
+
+
+        // Example usage
+        std::cout << "spine_path:  " << spine_path << std::endl;
+        std::cout << "Vertebrae_Folder:" << workingDirectory << std::endl;
+        std::cout << "output_folder:" << output_folder << std::endl;
+
+        simulate(scene_file, spine_path, workingDirectory, output_folder, partial_spine_pcd_path);
+    }
+    return 0;
 }

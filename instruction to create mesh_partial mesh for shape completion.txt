@@ -1,0 +1,14 @@
+- first run spine_model  for spine mesh generation:
+
+- you need to modify :
+nb_betas and linespace num to generate new meshes
+np.linspace(-3, 3, num=13)
+
+- run this code to generate skin.obj for spine simulation : "C:\Users\moaks\OneDrive\Documents\Bitbucket\spine_model\code\creat_curve_skin_surface.py"
+
+
+-  then run MCRay_tracing to generate pseudo ultrasound_label and partial point clouds
+########### make sure the partial_spine_pcd_path exist before running
+
+
+- then run C:\Users\moaks\OneDrive\Documents\Bitbucket\MVP_Benchmark_Spine\completion\prepare_training_data_mohsen.py
